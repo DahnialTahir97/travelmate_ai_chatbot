@@ -10,6 +10,8 @@ QUESTIONS = [
     "Can I visit Tokyo?",
     "Apa tempat menarik di Langkawi?",
     "What can I do in Johor Bahru?",
+    "What is Melaka famous for?",
+    "Which beaches are nice in Langkawi?",
 ]
 
 for question in QUESTIONS:
