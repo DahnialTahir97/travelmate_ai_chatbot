@@ -8,7 +8,7 @@ TravelMate is a chatbot that provides basic travel and tourism information about
 |---|---|---|
 | MUHAMAD DAHNIAL BIN MOHD TAHIR | DahnialTahir97 | Project Leader / Backend & AI Integration |
 | MOHAMAD SYAKIR BIN NOR AZMI | syakirazmi | Frontend Developer |
-| To be added | To be added | Backend Developer |
+| WAN ABDUL HAKIM BIN WAN MAHYUDDIN | wan-hakim | Backend Developer |
 | To be added | To be added | Dataset & Documentation |
 
 
