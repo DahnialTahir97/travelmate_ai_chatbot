@@ -37,3 +37,14 @@ class TravelRetriever:
             for i in indexes
             if scores[i] > 0
         ]
+
+
+    def coverage(self, question):
+        """Share of meaningful words that exist in the dataset questions."""
+        tokenize = self.vectorizer.build_tokenizer()
+        stop_words = self.vectorizer.get_stop_words()
+        words = [w for w in tokenize(question.lower()) if w not in stop_words]
+        if not words:
+            return 0.0
+        known = [w for w in words if w in self.vectorizer.vocabulary_]
+        return len(known) / len(words)
