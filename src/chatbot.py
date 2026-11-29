@@ -8,7 +8,7 @@ def answer_question(question, retriever=None, use_llm=True):
     matches = retriever.search(question, top_k=3)
     if use_llm:
         return generate_answer(question, matches), matches
-        if (
+    if (
         not matches
         or matches[0]["score"] < 0.08
         or retriever.coverage(question) < 0.6
