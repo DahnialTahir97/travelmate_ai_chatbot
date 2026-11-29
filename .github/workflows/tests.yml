@@ -21,7 +21,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
       - name: Run automated tests
-        run: pytest -q
+        run: python -m pytest -q
 
       - name: Probe backend with sample questions
         run: python tests/probe_questions.py
