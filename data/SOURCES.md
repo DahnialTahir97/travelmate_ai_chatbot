@@ -1,28 +1,36 @@
-# Dataset source verification log
+# Dataset Sources and Verification Notes
 
-The Q&A dataset is an original set of concise educational summaries written for this prototype. It contains no personal data.
+## Dataset provenance
+The 49 question-and-answer pairs in `travel_dataset.csv` were prepared as an original educational prototype corpus. The CSV itself does not contain personal data.
 
-The domain specialist must verify the factual answers against specific, current official pages and record:
-- Q&A row or topic covered
-- Exact source page URL (not only a homepage)
-- Date accessed
-- Any correction made to the answer
+**Verification status:** the presence of a URL in this file does not mean every row has been independently checked. The table below records the source-checking work currently documented in the repository. Complete and update the log before making claims that all dataset content is verified.
 
-Starting points for research (not evidence that every answer is verified):
+## Starting points for source checking
+Use the exact page that supports the claim, not only a website homepage:
 - Tourism Malaysia: https://www.malaysia.travel/
 - Malaysia Immigration Department: https://www.imi.gov.my/
 - Malaysian Meteorological Department: https://www.met.gov.my/
-- Official attraction, transport operator and local authority pages.
+- Rapid KL: https://myrapid.com.my/
+- Official attraction websites and local authority pages for venue-specific information.
 
-## Verification log: Kuala Lumpur
+These are starting points for verification, not proof that every Q&A has been sourced.
 
-| Question | Source URL | Date accessed | Correction |
+## Existing verification log
+
+| Dataset topic / question | Source URL recorded | Recorded access date | Note / follow-up |
 |---|---|---|---|
-| What are the most popular attractions in Kuala Lumpur? | https://www.malaysia.travel/explore/top-places-to-visit-in-kuala-lumpur | 29 Nov 2026 | None |
-| What can I do at the Petronas Twin Towers? | https://www.petronastwintowers.com.my/plan-your-visit/admission-ticketing/ | 29 Nov 2026 | None |
-| How can I get around Kuala Lumpur? | https://myrapid.com.my/bus-train/rapid-kl | 29 Nov 2026 | KTM Komuter, taxis and e-hailing need another source |
-| What is a good free activity in Kuala Lumpur? | https://www.malaysia.travel/explore/top-places-to-visit-in-kuala-lumpur | 29 Nov 2026 | Free entry for KLCC Park not confirmed |
-| Where can I learn about Malaysian history in Kuala Lumpur? | http://www.jmm.gov.my/en/museum/muzium-negara | 29 Nov 2026 | None |
-| Where can I learn about Malaysian history in Kuala Lumpur? (Merdeka Square) | https://www.malaysia.travel/explore/top-places-to-visit-in-kuala-lumpur | 29 Nov 2026 | None |
+| Popular Kuala Lumpur attractions | https://www.malaysia.travel/explore/top-places-to-visit-in-kuala-lumpur | 29 Nov 2026 | Re-check that every listed attraction is supported by this page |
+| Petronas Twin Towers visitor information | https://www.petronastwintowers.com.my/plan-your-visit/admission-ticketing/ | 29 Nov 2026 | Re-check current ticketing and visitor details before presenting as current |
+| Kuala Lumpur public transport | https://myrapid.com.my/bus-train/rapid-kl | 29 Nov 2026 | KTM Komuter, taxis and e-hailing need separate supporting sources |
+| Free activities in Kuala Lumpur | https://www.malaysia.travel/explore/top-places-to-visit-in-kuala-lumpur | 29 Nov 2026 | Confirm which activities are free; source note says KLCC Park free entry was not confirmed |
+| National Museum / Malaysian history | http://www.jmm.gov.my/en/museum/muzium-negara | 29 Nov 2026 | Re-check URL, access and current museum information |
+| Merdeka Square / Kuala Lumpur heritage | https://www.malaysia.travel/explore/top-places-to-visit-in-kuala-lumpur | 29 Nov 2026 | Verify the exact claim against the cited page |
 
-Do not present TravelMate as a live or authoritative source for schedules, current prices, opening hours, weather or entry requirements.
+## Verification log template for remaining records
+
+| Dataset row / topic | Exact supporting page URL | Date checked | Claim supported | Correction / reviewer |
+|---|---|---|---|---|
+| | | | | |
+
+## Responsible use
+Do not present TravelMate as a live or authoritative source for schedules, current prices, opening hours, weather, ticket availability, visa decisions or emergency response. Users should confirm time-sensitive details through official providers and authorities.
