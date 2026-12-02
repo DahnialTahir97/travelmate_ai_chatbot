@@ -1,4 +1,4 @@
-import {useEffect,useRef,useState} from 'react';
+import React, {useEffect,useRef,useState} from 'react';
 import {Compass,Send,MapPin,MessageCircle,Plane,Star,ShieldCheck,Clock,Menu,Plus,ThumbsUp,ThumbsDown} from 'lucide-react';
 const API=import.meta.env.VITE_API_URL||'http://localhost:8000';
 const places=[['Kuala Lumpur','City lights, landmarks & urban escapes','🏙️'],['Melaka','Heritage streets and local flavours','🏛️'],['Penang','Street art, culture and food trails','🎨'],['Langkawi','Island views and coastal adventures','🏝️'],['Cameron Highlands','Tea estates and cool mountain air','🍃']];
