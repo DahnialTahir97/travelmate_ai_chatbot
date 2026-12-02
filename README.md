@@ -197,9 +197,12 @@ See [Deployment guide](docs/deployment.md).
 
 ## 9. Testing and evaluation
 
+The `tests/` folder contains committed example questions, expected keyword checks, API tests and a runnable retrieval smoke-test script.
+
 Run the automated suite:
 ```bash
 python -m pytest -q
+python tests/run_sample_evaluation.py
 ```
 
 Build the frontend:
@@ -213,7 +216,24 @@ GitHub Actions runs both checks on pushes and pull requests. The test plan inclu
 
 **Do not treat planned tests as completed results.** Record actual outcomes, test date, environment and evidence in [Test results template](docs/test-results-template.md). No accuracy, pass-rate, latency or user-satisfaction figure is claimed in this README until it has been measured.
 
-## 10. Demonstration and presentation
+## 10. Repository structure (CSC649 requirement mapping)
+
+| Required path | TravelMate implementation |
+|---|---|
+| `README.md` | Project summary, team table, setup, architecture, dataset, model, limitations and GenAI use |
+| `data/` | Custom CSV dataset and provenance/verification notes |
+| `src/` | Retrieval, chatbot orchestration and Gemini API integration |
+| `app/` | Earlier Streamlit UI prototype (retained for reference) |
+| `web/` | Current React + Vite production frontend |
+| `api/` | FastAPI backend endpoints |
+| `tests/` | Sample questions, expected keywords, automated API and dataset tests, evaluation script |
+| `docs/` | Architecture, deployment, testing, demo, contribution and GenAI documentation |
+| `requirements.txt` | Python dependencies |
+| `.gitignore` / `.env.example` | Secret exclusion and environment-variable template |
+
+The brief names `app/` as the frontend folder. TravelMate retains the original Streamlit prototype there while the current deployed React frontend is in `web/`; this is documented rather than silently moving files and breaking the deployment configuration.
+
+## 11. Demonstration and presentation
 
 - [2–4 minute demo script](docs/demo-script.md)
 - [16–25 slide presentation outline](docs/presentation-outline.md)
@@ -222,7 +242,7 @@ GitHub Actions runs both checks on pushes and pull requests. The test plan inclu
 
 The final submission should include the actual recording/demo link, presentation file, all four verified member names/photos/roles/usernames, real peer-review results and GitHub evidence. Templates in this repository are preparation aids; they are not substitutes for evidence that must be collected by the group.
 
-## 11. Team
+## 12. Team
 
 | Member | GitHub username | Proposed project role |
 |---|---|---|
@@ -233,7 +253,7 @@ The final submission should include the actual recording/demo link, presentation
 
 The fourth member's identity and username must be completed by the group. Confirm every name, username, role and photo with the group before the final slide submission. The role labels above are project role assignments, not proof of each member's contribution. Use actual GitHub commits and pull requests as contribution evidence.
 
-## 12. Limitations and future improvements
+## 13. Limitations and future improvements
 
 ### Current limitations
 - Dataset is limited to 49 curated Q&A pairs and five named destinations plus general travel topics.
@@ -251,7 +271,7 @@ The fourth member's identity and username must be completed by the group. Confir
 - Add live integrations only where reliable official APIs are available.
 - Conduct structured usability testing with representative users.
 
-## 13. Safety, privacy and responsible use
+## 14. Safety, privacy and responsible use
 
 Do not submit passport numbers, payment details or other sensitive personal information. Do not rely on TravelMate for emergency instructions, legal/visa decisions or time-critical travel information. Verify important details through official providers and authorities.
 
