@@ -21,7 +21,6 @@
 | 3 | WAN ABDUL HAKIM BIN WAN MAHYUDDIN | [@wan-hakim](https://github.com/wan-hakim) | Backend Developer / Model Integrator |
 | 4 | MUHAMAD DAHNIAL BIN MOHD TAHIR | [@DahnialTahir97](https://github.com/DahnialTahir97) | Domain Specialist |
 
-> Confirm all four names, usernames and roles with the group before submission. The fourth member's details are intentionally left as a placeholder rather than inventing personal information. GitHub commit history and pull requests should be used to demonstrate each member's actual technical contribution.
 
 ## 2. Domain and custom dataset
 
@@ -193,12 +192,6 @@ npm run build
 | Backend health check | https://travelmate-api-nwen.onrender.com/health |
 | Interactive API documentation | https://travelmate-api-nwen.onrender.com/docs |
 
-**Demo recording (2–4 minutes):** Add the group's actual recording link here before submission. The recording has not been published in this repository yet.
-
-**Demo preparation:** [`docs/demo-script.md`](docs/demo-script.md)
-
-The Render free service may take time to wake after inactivity. TravelMate provides general travel information only; it does not provide live booking, ticket prices, transport status, weather or guaranteed opening hours.
-
 ## 8. Limitations
 
 - The dataset currently contains 49 Q&A pairs and does not cover every Malaysian destination or travel question.
@@ -208,15 +201,7 @@ The Render free service may take time to wake after inactivity. TravelMate provi
 - The chatbot does not connect to live booking, ticketing, transport, weather or attraction systems.
 - Multi-turn conversation context and answer accuracy require further testing; a successful API response does not by itself prove factual correctness.
 
-## 9. GenAI use
-
-This project follows **Tahap 3 – Kolaborasi Hibrid (31–60%)**, as stated in the CSC649 project brief. Generative AI tools were used as assistance for selected coding, debugging, documentation and presentation preparation. Group members are responsible for reviewing, testing, understanding and explaining all submitted work.
-
-AI assistance does not replace each member's own technical contribution, meaningful GitHub commits, pull-request reviews or ability to explain their work. Each member must complete the FSKM GenAI declaration at https://kbg-pelajar-fskm.web.app, following the lecturer's instructions.
-
-See [`docs/genai-use.md`](docs/genai-use.md).
-
-## 10. Repository contents
+## 9. Repository contents
 
 ```text
 travelmate_ai_chatbot/
