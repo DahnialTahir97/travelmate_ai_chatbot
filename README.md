@@ -234,18 +234,6 @@ travelmate_ai_chatbot/
 └── README.md
 ```
 
-## 11. Project documentation
-
-- [Architecture](docs/architecture.md)
-- [Deployment guide](docs/deployment.md)
-- [Testing plan](docs/testing-plan.md)
-- [Test results template](docs/test-results-template.md)
-- [Peer-review template](docs/peer-review-template.md)
-- [GitHub contribution evidence checklist](docs/contribution-evidence.md)
-- [Presentation outline](docs/presentation-outline.md)
-- [Demo script](docs/demo-script.md)
-- [Dataset notes](data/README.md)
-- [Dataset sources and verification notes](data/SOURCES.md)
 
 ---
 
