@@ -1,11 +1,13 @@
 """TravelMate REST API: TF-IDF retrieval, optional Gemini generation and Supabase logging."""
-import os, time, uuid, json, urllib.request, urllib.error
+import os, time, uuid, json, logging, urllib.request, urllib.error
 from pathlib import Path
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 from src.chatbot import answer_question
 from src.retrieval import TravelRetriever
+
+logger = logging.getLogger("travelmate.api")
 
 ROOT = Path(__file__).resolve().parents[1]
 app = FastAPI(title="TravelMate API", version="1.0.0", description="Malaysia travel and tourism assistant")
@@ -52,10 +54,13 @@ def chat(body: ChatRequest):
     sid = body.session_id or str(uuid.uuid4())
     started = time.perf_counter()
     use_llm = bool(os.getenv("GEMINI_API_KEY"))
+    ai_error = None
     try:
         response, matches = answer_question(question, retriever, use_llm=use_llm)
-    except Exception:
-        # Keep the demo usable if Gemini is temporarily unavailable.
+    except Exception as exc:
+        # Log the real Gemini failure instead of silently hiding it.
+        logger.exception("Gemini generation failed; falling back to dataset mode")
+        ai_error = f"{type(exc).__name__}: {str(exc)[:300]}"
         response, matches = answer_question(question, retriever, use_llm=False)
         use_llm = False
     latency = int((time.perf_counter() - started) * 1000)
@@ -65,7 +70,8 @@ def chat(body: ChatRequest):
         "mode":"gemini" if use_llm else "dataset"})
     return {"session_id":sid,"answer":response,"mode":"gemini" if use_llm else "dataset",
         "retrieval_score":round(best_score,4),"latency_ms":latency,
-        "sources":[{"question":m["question"],"score":round(m["score"],4)} for m in matches]}
+        "sources":[{"question":m["question"],"score":round(m["score"],4)} for m in matches],
+        "ai_error": ai_error}
 
 @app.post("/api/feedback")
 def feedback(body: FeedbackRequest):
