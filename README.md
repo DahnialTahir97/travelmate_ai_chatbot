@@ -83,6 +83,27 @@ flowchart TD
 
 See [Architecture](docs/architecture.md) for component details.
 
+## 6A. Model and retrieval configuration
+
+| Setting | Current implementation |
+|---|---|
+| LLM provider | Google Gemini API |
+| Default model ID | `gemini-2.5-flash` (overridable using `GEMINI_MODEL`) |
+| Prompt context | User question plus retrieved Question/Answer references |
+| TF-IDF n-grams | `(1, 2)` (unigrams and bigrams) |
+| Stop words | English |
+| Retrieval top-k | 3 |
+| Dataset-only threshold | Best similarity score 0.08 and lexical coverage 0.60 |
+| Generation parameters | No explicit temperature, top-p or max-output-token override in current code; SDK/model defaults apply |
+
+The current implementation uses the Google GenAI Python SDK. Gemini is enabled only when `GEMINI_API_KEY` is configured on the backend. The prompt tells the model to use retrieved context, avoid unsupported live claims, and direct users to official sources when the context is insufficient. If generation raises an error, the API logs the failure and falls back to dataset-only mode.
+
+## 6B. Generative AI use and academic integrity
+
+This project is classified as **Tahap 3 – Kolaborasi Hibrid (31–60%)** in the supplied CSC649 brief. Generative AI tools, including ChatGPT, were used as assistance for selected coding, debugging, documentation and presentation-drafting tasks. The group remains responsible for reviewing, testing, understanding and explaining all submitted work. GitHub history must represent each member's own technical contribution; AI assistance does not replace individual commits, peer review or understanding of the code.
+
+Each member must complete the FSKM GenAI declaration at https://kbg-pelajar-fskm.web.app and follow the lecturer's instructions. See [GenAI use statement](docs/genai-use.md).
+
 ## 6. Technology stack
 
 | Layer | Technology | Purpose |
@@ -210,7 +231,7 @@ The final submission should include the actual recording/demo link, presentation
 | WAN ABDUL HAKIM BIN WAN MAHYUDDIN | [wan-hakim](https://github.com/wan-hakim) | Backend Developer |
 | **Fourth member — verify before submission** | **Add actual username** | Dataset & Documentation (proposed) |
 
-The fourth member's identity and username must be completed by the group. The role labels above are project role assignments, not proof of each member's contribution. Use actual GitHub commits and pull requests as contribution evidence.
+The fourth member's identity and username must be completed by the group. Confirm every name, username, role and photo with the group before the final slide submission. The role labels above are project role assignments, not proof of each member's contribution. Use actual GitHub commits and pull requests as contribution evidence.
 
 ## 12. Limitations and future improvements
 
