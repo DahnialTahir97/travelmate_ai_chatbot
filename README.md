@@ -185,12 +185,15 @@ npm run build
 
 ## 7. Live application and demo
 
+**Open TravelMate AI:** [https://travelmate-ai-mdsb4.vercel.app/](https://travelmate-ai-mdsb4.vercel.app/)
+
 | Service | URL |
 |---|---|
-| TravelMate web application | https://travelmate-ai-mdsb4.vercel.app |
+| TravelMate AI website | https://travelmate-ai-mdsb4.vercel.app/ |
 | Backend API | https://travelmate-api-nwen.onrender.com |
 | Backend health check | https://travelmate-api-nwen.onrender.com/health |
 | Interactive API documentation | https://travelmate-api-nwen.onrender.com/docs |
+
 
 ## 8. Limitations
 
