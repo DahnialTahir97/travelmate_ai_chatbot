@@ -19,7 +19,7 @@
 | 1 | MUHAMAD DAHNIAL BIN MOHD TAHIR | [@DahnialTahir97](https://github.com/DahnialTahir97) | Project Leader |
 | 2 | MOHAMAD SYAKIR BIN NOR AZMI | [@syakirazmi](https://github.com/syakirazmi) | Frontend Developer |
 | 3 | WAN ABDUL HAKIM BIN WAN MAHYUDDIN | [@wan-hakim](https://github.com/wan-hakim) | Backend Developer / Model Integrator |
-| 4 | **Fourth member – complete with verified details** | **GitHub username – to be added** | Domain Specialist |
+| 4 | MUHAMAD DAHNIAL BIN MOHD TAHIR | [@DahnialTahir97](https://github.com/DahnialTahir97) | Domain Specialist |
 
 > Confirm all four names, usernames and roles with the group before submission. The fourth member's details are intentionally left as a placeholder rather than inventing personal information. GitHub commit history and pull requests should be used to demonstrate each member's actual technical contribution.
 
