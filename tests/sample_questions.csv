@@ -1,0 +1,9 @@
+id,question,expected_keywords,category
+T01,"What are the most popular attractions in Kuala Lumpur?","Petronas;Kuala Lumpur;attractions",destination
+T02,"What is Melaka famous for?","heritage;Jonker;historic",destination
+T03,"What can I see in George Town?","heritage;street;George Town",destination
+T04,"What activities are popular in Langkawi?","beaches;cable car;island",destination
+T05,"What is Cameron Highlands known for?","tea;highland;farms",destination
+T06,"How can I get around Kuala Lumpur?","MRT;LRT;transport",transport
+T07,"Do I need to check visa requirements before visiting Malaysia?","visa;Immigration;requirements",general
+T08,"What emergency number should travellers use in Malaysia?","999;emergency",safety
