@@ -7,7 +7,7 @@ export default function App(){
  const [messages,setMessages]=useState([{role:'assistant',content:"Hi! I'm TravelMate, your Malaysia travel companion. Ask me about destinations, attractions, transport and practical travel tips."}]);
  const [value,setValue]=useState(''); const [busy,setBusy]=useState(false); const [mode,setMode]=useState('dataset'); const [session]=useState(()=>crypto.randomUUID()); const [health,setHealth]=useState(false); const [rating,setRating]=useState(0); const [comment,setComment]=useState(''); const [menu,setMenu]=useState(false); const end=useRef(null);
  useEffect(()=>{fetch(API+'/health').then(r=>r.json()).then(d=>setHealth(d.status==='ok')).catch(()=>setHealth(false));},[]);
- useEffect(()=>end.current?.scrollIntoView({behavior:'smooth'}),[messages,busy]);
+ useEffect(()=>{const el=end.current;if(el && typeof el.scrollIntoView==='function'){el.scrollIntoView({behavior:'smooth',block:'nearest'});}},[messages,busy]);
  async function send(text=value){const q=text.trim();if(!q||busy)return;setValue('');setMessages(m=>[...m,{role:'user',content:q}]);setBusy(true);
   try{const r=await fetch(API+'/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:q,session_id:session,history:messages.slice(-8)})});if(!r.ok)throw new Error('API request failed');const d=await r.json();setMode(d.mode);setMessages(m=>[...m,{role:'assistant',content:d.answer,meta:d}]);}
   catch(e){setMessages(m=>[...m,{role:'assistant',content:'I can’t reach the TravelMate server right now. Please check the API deployment and try again.'}]);}finally{setBusy(false);}
