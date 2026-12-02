@@ -1,282 +1,254 @@
 # TravelMate AI
-### Malaysia Travel & Tourism Chatbot · CSC649 Group Project
+### Malaysia Travel & Tourism Chatbot | CSC649 Group Project
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Project-CSC649-0f766e?style=for-the-badge" alt="CSC649 project"/>
+  <img src="https://img.shields.io/badge/CSC649-Group%20Project-0f766e?style=for-the-badge" alt="CSC649 group project"/>
   <img src="https://img.shields.io/badge/Frontend-React%20%2B%20Vite-2563eb?style=for-the-badge" alt="React and Vite"/>
-  <img src="https://img.shields.io/badge/API-FastAPI-059669?style=for-the-badge" alt="FastAPI"/>
-  <img src="https://img.shields.io/badge/AI-Google%20Gemini-7c3aed?style=for-the-badge" alt="Google Gemini"/>
+  <img src="https://img.shields.io/badge/Backend-FastAPI-059669?style=for-the-badge" alt="FastAPI"/>
+  <img src="https://img.shields.io/badge/LLM-Google%20Gemini-7c3aed?style=for-the-badge" alt="Google Gemini"/>
 </p>
 
-TravelMate is a conversational travel assistant prototype for people exploring Malaysia. It combines a custom tourism Question-and-Answer (Q&A) dataset, TF-IDF information retrieval and Google Gemini response generation. The prototype focuses on five destinations: Kuala Lumpur, Melaka, Penang, Langkawi and Cameron Highlands.
-
-> **Project boundary:** TravelMate provides general information for learning and trip planning. It does not make bookings, sell tickets, verify live prices, provide live weather or guarantee current opening hours.
+**TravelMate AI is a domain-specific chatbot that helps users explore Malaysian destinations by answering travel questions using a custom Q&A dataset, information retrieval and a Large Language Model (LLM).**
 
 ---
 
-## 1. Live application
+## 1. Team
 
-| Component | Link |
-|---|---|
-| **Web application** | https://travelmate-ai-mdsb4.vercel.app |
-| Backend API | https://travelmate-api-nwen.onrender.com |
-| API health check | https://travelmate-api-nwen.onrender.com/health |
-| Interactive API documentation | https://travelmate-api-nwen.onrender.com/docs |
+| No. | Name | GitHub username | Role |
+|---:|---|---|---|
+| 1 | MUHAMAD DAHNIAL BIN MOHD TAHIR | [@DahnialTahir97](https://github.com/DahnialTahir97) | Project Leader |
+| 2 | MOHAMAD SYAKIR BIN NOR AZMI | [@syakirazmi](https://github.com/syakirazmi) | Frontend Developer |
+| 3 | WAN ABDUL HAKIM BIN WAN MAHYUDDIN | [@wan-hakim](https://github.com/wan-hakim) | Backend Developer / Model Integrator |
+| 4 | **Fourth member – complete with verified details** | **GitHub username – to be added** | Domain Specialist |
 
-The backend is hosted on Render's free instance and may take additional time to wake after inactivity. Gemini generation requires a valid server-side API key and an available model. If AI generation is unavailable, the API can fall back to the dataset-only response path.
+> Confirm all four names, usernames and roles with the group before submission. The fourth member's details are intentionally left as a placeholder rather than inventing personal information. GitHub commit history and pull requests should be used to demonstrate each member's actual technical contribution.
 
-## 2. Project problem and objectives
+## 2. Domain and custom dataset
 
-### Problem
-Travellers often need introductory information about attractions, local activities, transport options and practical travel preparation. General web searches can return scattered information, while a small FAQ page may not match the wording used by every traveller.
+**Selected domain:** Malaysia travel and tourism.
+
+TravelMate currently covers:
+- Kuala Lumpur
+- Melaka
+- Penang
+- Langkawi
+- Cameron Highlands
+- General Malaysia travel guidance
+
+**Dataset:** [`data/travel_dataset.csv`](data/travel_dataset.csv) contains **49 custom question-and-answer pairs** in CSV format with two columns: `Question` and `Answer`.
+
+The dataset was prepared as an original educational prototype. It contains no personal data. Source starting points and the current verification log are documented in [`data/SOURCES.md`](data/SOURCES.md). A source URL listed there does not mean every dataset answer has already been independently verified.
+
+**Preprocessing and preparation**
+1. Store each knowledge item as a Question and Answer pair in UTF-8 CSV format.
+2. Check that question and answer fields are present and non-empty.
+3. Convert the questions into TF-IDF features using unigram and bigram terms.
+4. Compare the user's query with dataset questions using cosine similarity.
+5. Pass the retrieved Q&A context to Gemini when the API is configured.
+
+See [Dataset notes](data/README.md).
+
+## 3. Problem statement and objectives
+
+### Problem statement
+Travellers may need introductory information about destinations, attractions, transport and trip preparation. General search results can be scattered, while fixed FAQ pages may not match the wording of a user's question. TravelMate provides a single conversational interface focused on selected Malaysian destinations.
 
 ### Objectives
-1. Develop a conversational interface for common Malaysia travel questions.
-2. Build and use a custom Q&A dataset covering selected Malaysian destinations.
-3. Apply TF-IDF and cosine similarity to retrieve relevant reference answers.
-4. Integrate a generative AI model to formulate natural-language responses using retrieved context.
-5. Evaluate basic functionality, retrieval behaviour and user experience through documented tests and peer review.
+1. Develop a user-friendly chatbot interface for Malaysia travel questions.
+2. Prepare and use a custom tourism dataset with at least 30 Q&A pairs.
+3. Apply TF-IDF and cosine similarity to retrieve relevant dataset information.
+4. Integrate an LLM API to generate natural-language answers using retrieved context.
+5. Test the chatbot's retrieval, response behaviour and basic functionality.
 
-## 3. Main features
-
-- Responsive React + Vite web chat interface.
-- Five destination cards and quick-start questions.
-- Custom CSV dataset with **49 Q&A pairs**.
-- TF-IDF vectorisation using unigrams and bigrams; cosine-similarity ranking.
-- Google Gemini integration with retrieved Q&A context.
-- Dataset-only fallback when generation is unavailable.
-- FastAPI endpoints for chat, health and feedback.
-- Supabase storage for chat logs and feedback, subject to configuration.
-- Automated Python tests and frontend production build through GitHub Actions.
-
-## 4. Dataset
-
-The current dataset is stored in `data/travel_dataset.csv`.
-
-| Destination / topic | Coverage |
-|---|---|
-| Kuala Lumpur | Attractions, transport, history and family activities |
-| Melaka | Heritage, Jonker Street, food and travel from Kuala Lumpur |
-| Penang | George Town, street art, Penang Hill and transport |
-| Langkawi | Beaches, SkyCab, island activities and local transport |
-| Cameron Highlands | Tea estates, packing, hiking and road/coach travel |
-| General Malaysia travel | Entry checks, currency, safety, responsible travel and planning |
-
-The CSV has two required columns: `Question` and `Answer`. Dataset content is a prototype knowledge base, not a live or fully verified tourism directory. See [Dataset sources and verification notes](data/SOURCES.md).
-
-## 5. System architecture
+## 4. Architecture
 
 ```mermaid
 flowchart TD
-    U[Traveller] --> W[React + Vite web app]
-    W --> API[FastAPI chat API]
-    API --> RET[TF-IDF retrieval]
-    RET <--> CSV[(49-pair Q&A CSV)]
-    RET --> CTX[Retrieved reference context]
-    CTX --> AI[Google Gemini API]
-    AI --> OUT[Assistant response]
-    API --> DB[(Supabase chat logs and feedback)]
-    OUT --> W
+    U[Traveller] --> UI[React + Vite Frontend]
+    UI --> API[FastAPI Backend]
+    API --> RET[TF-IDF Retrieval]
+    RET <--> CSV[(Custom CSV Dataset - 49 Q&A)]
+    RET --> CTX[Retrieved Q&A Context]
+    CTX --> GEM[Google Gemini API]
+    GEM --> ANS[Generated Answer]
+    API --> DB[(Supabase - optional chat and feedback logs)]
+    ANS --> UI
 ```
 
-**Request flow:** the user submits a question; the API retrieves up to three relevant dataset entries; the retrieved context is supplied to Gemini; the response and retrieval metadata are returned to the frontend. If Gemini is not configured or fails, the dataset-only path may be used.
+**System flow**
+1. The user enters a travel question in the web interface.
+2. The frontend sends the question to the FastAPI backend.
+3. The retrieval component ranks relevant questions from the custom CSV dataset.
+4. Up to three retrieved Q&A records are used as context for Gemini.
+5. The backend returns the response and retrieval metadata to the frontend.
+6. Chat and feedback records may be stored in Supabase when configured.
 
-See [Architecture](docs/architecture.md) for component details.
+Implementation details are available in [`docs/architecture.md`](docs/architecture.md).
 
-## 6A. Model and retrieval configuration
+## 5. Model and API details
 
-| Setting | Current implementation |
+| Item | Implementation |
 |---|---|
 | LLM provider | Google Gemini API |
-| Default model ID | `gemini-2.5-flash` (overridable using `GEMINI_MODEL`) |
-| Prompt context | User question plus retrieved Question/Answer references |
-| TF-IDF n-grams | `(1, 2)` (unigrams and bigrams) |
+| Model | `gemini-2.5-flash` by default; configurable using `GEMINI_MODEL` |
+| API integration | Google GenAI Python SDK |
+| Retrieval method | TF-IDF vectorisation and cosine similarity |
+| TF-IDF features | Unigrams and bigrams: `ngram_range=(1, 2)` |
 | Stop words | English |
-| Retrieval top-k | 3 |
-| Dataset-only threshold | Best similarity score 0.08 and lexical coverage 0.60 |
-| Generation parameters | No explicit temperature, top-p or max-output-token override in current code; SDK/model defaults apply |
+| Retrieved context | Up to 3 relevant Q&A records |
+| Similarity / fallback checks | Dataset-only fallback checks the best similarity and lexical coverage |
+| Generation parameters | No explicit temperature, top-p or maximum output-token override is set in the current code; provider/model defaults apply |
 
-The current implementation uses the Google GenAI Python SDK. Gemini is enabled only when `GEMINI_API_KEY` is configured on the backend. The prompt tells the model to use retrieved context, avoid unsupported live claims, and direct users to official sources when the context is insufficient. If generation raises an error, the API logs the failure and falls back to dataset-only mode.
+**Why Gemini?** The Gemini API provides hosted LLM generation without requiring the group to host a large language model locally. The selected Flash model is intended for responsive conversational use. TF-IDF retrieval connects the model to the group's custom travel dataset rather than relying only on general model knowledge.
 
-## 6B. Generative AI use and academic integrity
+Gemini generation requires `GEMINI_API_KEY` to be configured on the backend. Never expose this key in frontend code or commit it to GitHub. If generation is unavailable, the backend can use its dataset-only fallback response path.
 
-This project is classified as **Tahap 3 – Kolaborasi Hibrid (31–60%)** in the supplied CSC649 brief. Generative AI tools, including ChatGPT, were used as assistance for selected coding, debugging, documentation and presentation-drafting tasks. The group remains responsible for reviewing, testing, understanding and explaining all submitted work. GitHub history must represent each member's own technical contribution; AI assistance does not replace individual commits, peer review or understanding of the code.
-
-Each member must complete the FSKM GenAI declaration at https://kbg-pelajar-fskm.web.app and follow the lecturer's instructions. See [GenAI use statement](docs/genai-use.md).
-
-## 6. Technology stack
-
-| Layer | Technology | Purpose |
-|---|---|---|
-| Frontend | React, Vite, CSS | User interface and chat interaction |
-| Backend | Python, FastAPI, Uvicorn | HTTP API and request validation |
-| Retrieval | scikit-learn TF-IDF, cosine similarity | Find relevant Q&A records |
-| Generative AI | Google Gemini API | Natural-language response generation |
-| Data | CSV, pandas | Custom travel Q&A knowledge base |
-| Persistence | Supabase PostgreSQL | Chat and feedback logging |
-| Hosting | Vercel, Render, Supabase | Deployment and managed services |
-| Collaboration / QA | GitHub, GitHub Actions, pytest | Source control and automated checks |
-
-A Streamlit demonstration file is retained under `app/` as an earlier prototype; the currently deployed public interface is the React application under `web/`.
-
-## 7. Repository structure
-
-```text
-travelmate_ai_chatbot/
-├── api/                    # FastAPI application
-├── app/                    # Earlier Streamlit prototype
-├── data/
-│   ├── travel_dataset.csv  # 49 custom Q&A pairs
-│   ├── README.md
-│   └── SOURCES.md          # Source and verification log
-├── docs/
-│   ├── architecture.md
-│   ├── project-scope.md
-│   ├── testing-plan.md
-│   ├── test-results-template.md
-│   ├── peer-review-template.md
-│   ├── presentation-outline.md
-│   ├── demo-script.md
-│   ├── contribution-evidence.md
-│   └── deployment.md
-├── src/                    # Retrieval and Gemini logic
-├── tests/                  # Automated and manual test assets
-├── web/                    # React frontend
-├── .github/workflows/      # CI workflow
-├── .env.example
-├── requirements.txt
-└── README.md
-```
-
-## 8. Run locally
+## 6. How to run the project
 
 ### Requirements
 - Python 3.11
 - Node.js 20 or later
 - npm
 
-### Backend
+### Clone the repository
+```bash
+git clone https://github.com/DahnialTahir97/travelmate_ai_chatbot.git
+cd travelmate_ai_chatbot
+```
+
+### Configure the backend
+Create and activate a virtual environment, then install dependencies:
+
 ```bash
 python -m venv .venv
-# Windows PowerShell:
+# Windows PowerShell
 .venv\\Scripts\\Activate.ps1
-# macOS/Linux:
+# macOS / Linux
 source .venv/bin/activate
+
 pip install -r requirements.txt
+```
+
+Create a local `.env` file based on [`.env.example`](.env.example). Add your own Gemini API key if you want to enable LLM generation:
+
+```env
+GEMINI_API_KEY=your_gemini_api_key
+GEMINI_MODEL=gemini-2.5-flash
+```
+
+Start the API:
+
+```bash
 uvicorn api.main:app --reload
 ```
 
-The API is available at `http://localhost:8000`; interactive API docs are at `http://localhost:8000/docs`.
+The backend runs at `http://localhost:8000`. API documentation is available at `http://localhost:8000/docs`.
 
-### Frontend
-Open a second terminal:
+### Configure and run the frontend
+
+Open another terminal:
+
 ```bash
 cd web
 npm install
 ```
 
 Create `web/.env.local`:
+
 ```env
 VITE_API_URL=http://localhost:8000
 ```
 
-Then run:
+Start the frontend:
+
 ```bash
 npm run dev
 ```
 
-Open the local Vite URL shown in the terminal (normally `http://localhost:5173`).
+Open the local URL displayed by Vite, normally `http://localhost:5173`.
 
-### Optional services
-- Set `GEMINI_API_KEY` on the backend host or in a local, untracked environment file.
-- Set `GEMINI_MODEL` to a model currently available to the API key and account.
-- Configure Supabase variables only when chat logging is required.
-- Never place Gemini secrets in `VITE_*` variables, frontend code, screenshots or Git commits.
+### Run tests
 
-See [Deployment guide](docs/deployment.md).
+From the repository root:
 
-## 9. Testing and evaluation
-
-The `tests/` folder contains committed example questions, expected keyword checks, API tests and a runnable retrieval smoke-test script.
-
-Run the automated suite:
 ```bash
 python -m pytest -q
 python tests/run_sample_evaluation.py
 ```
 
-Build the frontend:
+To build the frontend:
+
 ```bash
 cd web
 npm install
 npm run build
 ```
 
-GitHub Actions runs both checks on pushes and pull requests. The test plan includes standard questions, typo/paraphrase probes, out-of-scope questions, API validation and feedback. Human UX peer review is documented separately.
+## 7. Live application and demo
 
-**Do not treat planned tests as completed results.** Record actual outcomes, test date, environment and evidence in [Test results template](docs/test-results-template.md). No accuracy, pass-rate, latency or user-satisfaction figure is claimed in this README until it has been measured.
-
-## 10. Repository structure (CSC649 requirement mapping)
-
-| Required path | TravelMate implementation |
+| Service | URL |
 |---|---|
-| `README.md` | Project summary, team table, setup, architecture, dataset, model, limitations and GenAI use |
-| `data/` | Custom CSV dataset and provenance/verification notes |
-| `src/` | Retrieval, chatbot orchestration and Gemini API integration |
-| `app/` | Earlier Streamlit UI prototype (retained for reference) |
-| `web/` | Current React + Vite production frontend |
-| `api/` | FastAPI backend endpoints |
-| `tests/` | Sample questions, expected keywords, automated API and dataset tests, evaluation script |
-| `docs/` | Architecture, deployment, testing, demo, contribution and GenAI documentation |
-| `requirements.txt` | Python dependencies |
-| `.gitignore` / `.env.example` | Secret exclusion and environment-variable template |
+| TravelMate web application | https://travelmate-ai-mdsb4.vercel.app |
+| Backend API | https://travelmate-api-nwen.onrender.com |
+| Backend health check | https://travelmate-api-nwen.onrender.com/health |
+| Interactive API documentation | https://travelmate-api-nwen.onrender.com/docs |
 
-The brief names `app/` as the frontend folder. TravelMate retains the original Streamlit prototype there while the current deployed React frontend is in `web/`; this is documented rather than silently moving files and breaking the deployment configuration.
+**Demo recording (2–4 minutes):** Add the group's actual recording link here before submission. The recording has not been published in this repository yet.
 
-## 11. Demonstration and presentation
+**Demo preparation:** [`docs/demo-script.md`](docs/demo-script.md)
 
-- [2–4 minute demo script](docs/demo-script.md)
-- [16–25 slide presentation outline](docs/presentation-outline.md)
-- [Peer-review form](docs/peer-review-template.md)
-- [GitHub collaboration evidence checklist](docs/contribution-evidence.md)
+The Render free service may take time to wake after inactivity. TravelMate provides general travel information only; it does not provide live booking, ticket prices, transport status, weather or guaranteed opening hours.
 
-The final submission should include the actual recording/demo link, presentation file, all four verified member names/photos/roles/usernames, real peer-review results and GitHub evidence. Templates in this repository are preparation aids; they are not substitutes for evidence that must be collected by the group.
+## 8. Limitations
 
-## 12. Team
+- The dataset currently contains 49 Q&A pairs and does not cover every Malaysian destination or travel question.
+- TF-IDF retrieval relies partly on word overlap. Malay, mixed-language queries, typos and paraphrases may not retrieve the intended record.
+- The dataset is a prototype and its content requires further verification against exact official sources.
+- Gemini responses depend on API availability, model access, network connection and usage quota.
+- The chatbot does not connect to live booking, ticketing, transport, weather or attraction systems.
+- Multi-turn conversation context and answer accuracy require further testing; a successful API response does not by itself prove factual correctness.
 
-| Member | GitHub username | Proposed project role |
-|---|---|---|
-| MUHAMAD DAHNIAL BIN MOHD TAHIR | [DahnialTahir97](https://github.com/DahnialTahir97) | Project Leader / Backend & AI Integration |
-| MOHAMAD SYAKIR BIN NOR AZMI | [syakirazmi](https://github.com/syakirazmi) | Frontend Developer |
-| WAN ABDUL HAKIM BIN WAN MAHYUDDIN | [wan-hakim](https://github.com/wan-hakim) | Backend Developer |
-| **Fourth member — verify before submission** | **Add actual username** | Dataset & Documentation (proposed) |
+## 9. GenAI use
 
-The fourth member's identity and username must be completed by the group. Confirm every name, username, role and photo with the group before the final slide submission. The role labels above are project role assignments, not proof of each member's contribution. Use actual GitHub commits and pull requests as contribution evidence.
+This project follows **Tahap 3 – Kolaborasi Hibrid (31–60%)**, as stated in the CSC649 project brief. Generative AI tools were used as assistance for selected coding, debugging, documentation and presentation preparation. Group members are responsible for reviewing, testing, understanding and explaining all submitted work.
 
-## 13. Limitations and future improvements
+AI assistance does not replace each member's own technical contribution, meaningful GitHub commits, pull-request reviews or ability to explain their work. Each member must complete the FSKM GenAI declaration at https://kbg-pelajar-fskm.web.app, following the lecturer's instructions.
 
-### Current limitations
-- Dataset is limited to 49 curated Q&A pairs and five named destinations plus general travel topics.
-- TF-IDF uses English stop words; Malay and code-switched queries may retrieve poorly.
-- Retrieval quality depends on wording overlap and dataset coverage.
-- Gemini output depends on model availability, quota, network access and retrieved context.
-- No live integrations for weather, transport status, ticketing, bookings, prices or attraction opening status.
-- Peer-review scores and real-world factual coverage have not been independently established by this repository.
+See [`docs/genai-use.md`](docs/genai-use.md).
 
-### Future work
-- Expand and independently verify the dataset with dated official sources.
-- Add multilingual retrieval and better query normalisation.
-- Add retrieval evaluation using labelled questions and precision/recall metrics.
-- Improve conversation context and source display.
-- Add live integrations only where reliable official APIs are available.
-- Conduct structured usability testing with representative users.
+## 10. Repository contents
 
-## 14. Safety, privacy and responsible use
+```text
+travelmate_ai_chatbot/
+├── api/                  # FastAPI endpoints
+├── app/                  # Earlier Streamlit prototype
+├── data/                 # Custom Q&A dataset and source notes
+├── docs/                 # Architecture, testing, demo and project documentation
+├── src/                  # Chatbot, retrieval and Gemini integration
+├── tests/                # API tests, dataset tests and sample evaluation
+├── web/                  # React + Vite frontend
+├── .github/workflows/    # GitHub Actions checks
+├── .env.example          # Environment variable template (no real keys)
+├── .gitignore            # Excludes local secrets and generated files
+├── requirements.txt      # Python dependencies
+└── README.md
+```
 
-Do not submit passport numbers, payment details or other sensitive personal information. Do not rely on TravelMate for emergency instructions, legal/visa decisions or time-critical travel information. Verify important details through official providers and authorities.
+## 11. Project documentation
+
+- [Architecture](docs/architecture.md)
+- [Deployment guide](docs/deployment.md)
+- [Testing plan](docs/testing-plan.md)
+- [Test results template](docs/test-results-template.md)
+- [Peer-review template](docs/peer-review-template.md)
+- [GitHub contribution evidence checklist](docs/contribution-evidence.md)
+- [Presentation outline](docs/presentation-outline.md)
+- [Demo script](docs/demo-script.md)
+- [Dataset notes](data/README.md)
+- [Dataset sources and verification notes](data/SOURCES.md)
 
 ---
 
-**Repository:** https://github.com/DahnialTahir97/travelmate_ai_chatbot  
-**Course:** CSC649 Special Topic in Computer Science  
-**Project:** TravelMate AI — Malaysia Travel & Tourism Chatbot
+**Course:** CSC649 – Special Topics in Computer Science  
+**Project:** TravelMate AI – Malaysia Travel & Tourism Chatbot  
+**Repository:** https://github.com/DahnialTahir97/travelmate_ai_chatbot
