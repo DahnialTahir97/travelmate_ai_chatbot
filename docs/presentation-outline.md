@@ -1,41 +1,36 @@
-# CSC649 Presentation Outline (16–25 slides)
+# CSC649 Presentation Outline (20 slides)
 
-**Recommended length: 20 slides.** This outline follows the lecturer's stated presentation components. Add the actual group members' names, photographs and roles; actual screenshots; measured test results; and real GitHub evidence. Do not invent results or contribution history.
+The current user-provided requirements request 16–25 slides. The uploaded CSC649 brief specifies 15–20 slides. This 20-slide plan fits both ranges.
 
-| Slide | Title | Required content / visual |
+| Slide | Title | Required content |
 |---:|---|---|
-| 1 | Project title and team | TravelMate AI; course; all four verified member names, photographs, roles and GitHub usernames |
-| 2 | Project domain | Malaysia travel and tourism; intended users and context |
-| 3 | Problem statement | User problem, why a conversational assistant is useful, project motivation |
-| 4 | Project objectives | Clear, measurable project objectives |
-| 5 | Scope and boundaries | Five destinations, supported topics, intended users, exclusions |
-| 6 | Dataset overview | CSV structure, 49 Q&A pairs, topic/destination distribution |
-| 7 | Dataset collection and preparation | How Q&A content was drafted, checked, formatted, cleaned and stored; cite actual sources |
-| 8 | Dataset sample | A few real Question/Answer rows from the CSV |
-| 9 | System architecture | Frontend, FastAPI, TF-IDF retrieval, CSV, Gemini and Supabase |
-| 10 | Technology stack | Tools, libraries, hosting and each tool's role |
-| 11 | Retrieval method | TF-IDF, unigrams/bigrams, cosine similarity, top-k references |
-| 12 | Generative AI integration | Gemini model configuration, retrieved context, prompt constraints and fallback |
-| 13 | System workflow | User question → API → retrieval → Gemini → response → feedback/logging |
-| 14 | User interface | Actual screenshots of landing page, destination cards and chat interface |
-| 15 | Live demonstration | 2–4 minute demo or recording link/QR code; show real prompts and responses |
-| 16 | Chatbot test cases | Table of actual test inputs, expected behaviour, observed result and pass/fail |
-| 17 | UX peer review | Review method, number of reviewers, rating scale and anonymised comments |
-| 18 | Evaluation summary | Actual pass rate, retrieval hit rate, latency and peer score; define denominators |
-| 19 | GitHub collaboration evidence | Contributors graph, PR list, project board, member work table and 2–3 key commit/PR links per member |
-| 20 | Challenges, limitations and future work | Actual technical challenges, known limitations, proposed improvements |
-| 21 | Conclusion and reflection | Objective achievement, lessons learned, individual/group reflection and closing |
+| 1 | Project title and team | TravelMate AI; CSC649; all four verified names, photos, roles and GitHub usernames |
+| 2 | Selected domain | Malaysia tourism domain, intended users, five supported destinations |
+| 3 | Problem statement and objectives | User problem, motivation and measurable project objectives |
+| 4 | Custom dataset overview | CSV file, 49 Q&A pairs, Question/Answer schema, destination coverage |
+| 5 | Dataset examples | Actual examples from the CSV, including questions and concise answers |
+| 6 | Dataset preprocessing | pandas loading, required columns, TF-IDF n-grams, English stop words, cosine similarity, top-k=3 |
+| 7 | Chatbot architecture | Dataset, retrieval, Gemini API, FastAPI, UI and optional Supabase logging |
+| 8 | Model and API details | Gemini API, default model gemini-2.5-flash, selection rationale, prompt context, retrieval settings and SDK defaults |
+| 9 | System flow diagram | User query → API → TF-IDF → retrieved Q&A → Gemini/fallback → UI |
+| 10 | User interface design | Actual deployed frontend screenshots; landing page, destination cards, chat and feedback |
+| 11 | Sample interaction: good response | Supported query, actual response screenshot, explain why relevant |
+| 12 | Sample interaction: bad / weak response | Out-of-scope, typo or live-data probe; show actual result and explain limitation |
+| 13 | Test case table | Test ID, input, expected output, actual output, pass/fail and evidence |
+| 14 | UX peer review | Review method, 1–5 rating criteria, number of reviewers and anonymised comments |
+| 15 | Evaluation summary | Functional pass rate, retrieval hit rate, latency and UX ratings; report actual sample sizes |
+| 16 | Teamwork and GitHub evidence | Contributors graph, PR list, Project board, issue tracking, teammate reviews |
+| 17 | Member contribution table | Each of four members' actual work and links to 2–3 key commits/PRs |
+| 18 | Challenges and limitations | Dataset coverage, lexical retrieval, language limitations, API dependency, no live data |
+| 19 | Future improvements | Verified data expansion, multilingual retrieval, embeddings, context and UX improvements |
+| 20 | Conclusion, reflection and demo | What was achieved, member learning, live demo or 2–4 minute video link |
 
-This 21-slide plan is within the lecturer's 16–25 slide range. Slides 16–19 must contain collected evidence, not placeholders, before final submission.
+## Slide evidence rules
 
-## Evidence checklist before exporting slides
-- [ ] All four member names and photographs verified by the group.
-- [ ] Actual dataset count and preparation process checked against the CSV.
-- [ ] Architecture matches the code that is deployed.
-- [ ] Screenshots captured from the current deployed version.
-- [ ] Test cases actually executed; failures included and explained.
-- [ ] Peer-review feedback collected from actual reviewers.
-- [ ] Metrics calculated from recorded observations with sample sizes shown.
-- [ ] Contributors graph, PR list and project board captured from GitHub.
-- [ ] Each member's 2–3 meaningful commits/PRs linked accurately.
-- [ ] Actual 2–4 minute recording link tested.
+- Use actual screenshots from the deployed application, not mock UI labelled as a real screenshot.
+- The good/bad interactions must be captured from actual runs. If used as an example probe before testing, label it illustrative.
+- Do not invent test results, peer-review scores, accuracy, latency or sample sizes. Mark untested cases as Not tested.
+- The model code defaults to `gemini-2.5-flash`; retrieval uses `ngram_range=(1, 2)`, `stop_words="english"`, `top_k=3`; no explicit temperature, top-p or max-output-token overrides are set.
+- For GitHub evidence, use the real Contributors graph, pull request list, Project board and actual commit/PR links. Do not fabricate contributions.
+- Include the actual 2–4 minute recording link in both the slides and README.
+- All four group members' names must appear on the first slide.
