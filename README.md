@@ -175,6 +175,8 @@ python -m pytest -q
 python tests/run_sample_evaluation.py
 ```
 
+See [`docs/TESTING_PLAN.md`](docs/TESTING_PLAN.md) for the full test matrix, edge-case coverage and known limitations. Automated regression tests are in [`tests/test_travelmate_testing.py`](tests/test_travelmate_testing.py). Test completion and pass rates must be reported only after the suite has been executed.
+
 To build the frontend:
 
 ```bash
