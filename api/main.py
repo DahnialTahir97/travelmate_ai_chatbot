@@ -9,8 +9,8 @@ from src.retrieval import TravelRetriever
 
 ROOT = Path(__file__).resolve().parents[1]
 app = FastAPI(title="TravelMate API", version="1.0.0", description="Malaysia travel and tourism assistant")
-origins = [x.strip() for x in os.getenv("CORS_ORIGINS", "*").split(",") if x.strip()]
-app.add_middleware(CORSMiddleware, allow_origins=origins, allow_origin_regex=r"https://([a-z0-9-]+\.)*vercel\.app", allow_credentials=False, allow_methods=["GET","POST","OPTIONS"], allow_headers=["*"])
+origins = ["*"]  # Public demo API; allow the deployed Vercel frontend and local testing.
+app.add_middleware(CORSMiddleware, allow_origins=origins, allow_credentials=False, allow_methods=["*"], allow_headers=["*"])
 retriever = TravelRetriever(ROOT / "data" / "travel_dataset.csv")
 
 class ChatRequest(BaseModel):
