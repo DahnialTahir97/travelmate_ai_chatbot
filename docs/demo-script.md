@@ -33,7 +33,7 @@
 
 ### 1:40–2:15 — Technical explanation
 **Say:**  
-“The frontend is built with React and Vite. FastAPI handles chat requests. TF-IDF and cosine similarity retrieve up to three relevant records from our 49-pair CSV dataset. Gemini is used for response generation, while Supabase can store chat and feedback records.”
+“The frontend is built with React and Vite. FastAPI handles chat requests. TF-IDF and cosine similarity retrieve up to three relevant records from our 49-pair CSV dataset. Gemini is used for response generation, while Neon PostgreSQL stores chat and feedback records.”
 
 **Show:** architecture diagram in README or repository files; optionally show API health without exposing environment variables.
 
