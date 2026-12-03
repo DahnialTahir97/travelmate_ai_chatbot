@@ -237,7 +237,7 @@ export default function App() {
     <header className="top">
       <a className="brand" href="#"><span className="brandmark"><Compass /></span><span>TravelMate<span className="ai"> AI</span><small>EXPLORE MALAYSIA</small></span></a>
       <nav><a href="#destinations">Destinations</a><a href="#chat">AI Assistant</a><a href="#about">About</a></nav>
-      <div className="topright"><span className={'status ' + (health ? 'online' : 'offline')}></span>{health ? 'API connected' : 'API offline'}<button className="menubtn" onClick={() => setMenu(!menu)} aria-label="Toggle navigation"><Menu /></button></div>
+      <div className="topright" role="status" aria-live="polite" aria-atomic="true"><span className={'status ' + (health ? 'online' : 'offline')} aria-hidden="true"></span>{health ? 'API connected' : 'API offline'}<button className="menubtn" onClick={() => setMenu(!menu)} aria-label="Toggle navigation"><Menu /></button></div>
     </header>
 
     <main>
@@ -268,15 +268,15 @@ export default function App() {
             <div className="historyhint">Saved in this browser only.</div>
           </aside>
 
-          <div className="chatbox">
-            <div className="chathead"><div className="avatar"><Compass /></div><div><b>TravelMate AI</b><small><span className={'status ' + (health ? 'online' : 'offline')} /> Malaysia Travel Assistant</small></div><span className="mode">{mode === 'gemini' ? 'GEMINI AI' : 'DATASET MODE'}</span></div>
-            <div className="messages">
+          <div className="chatbox" role="region" aria-label="TravelMate chat assistant">
+            <div className="chathead"><div className="avatar"><Compass /></div><div><b>TravelMate AI</b><small><span className={'status ' + (health ? 'online' : 'offline')} /> Malaysia Travel Assistant</small></div><span className="mode" aria-label={mode === 'gemini' ? 'Response mode: Gemini AI' : 'Response mode: dataset' }>{mode === 'gemini' ? 'GEMINI AI' : 'DATASET MODE'}</span></div>
+            <div className="messages" role="log" aria-label="Conversation messages" aria-live="polite" aria-relevant="additions text" aria-busy={busy}>
               {messages.map((message, index) => <div className={'msg ' + message.role} key={activeId + '-' + index}><div className="bubble">{message.content}</div>{message.meta && <small className="meta">Retrieved {message.meta.sources?.length || 0} source(s) · {message.meta.latency_ms} ms</small>}</div>)}
-              {busy && <div className="msg assistant"><div className="bubble typing">TravelMate is thinking <i /><i /><i /></div></div>}
+              {busy && <div className="msg assistant"><div className="bubble typing" role="status" aria-live="polite">TravelMate is thinking <i aria-hidden="true" /><i aria-hidden="true" /><i aria-hidden="true" /></div></div>}
               <div ref={end} />
             </div>
             <div className="suggestions">{starters.map(([label, question]) => <button key={label} onClick={() => send(question)} disabled={busy}>{label}</button>)}</div>
-            <form className="composer" onSubmit={event => { event.preventDefault(); send(); }}><input value={value} onChange={event => setValue(event.target.value)} placeholder="Ask about your next Malaysian adventure..." maxLength={2000} /><button disabled={!value.trim() || busy} aria-label="Send message"><Send size={18} /></button></form>
+            <form className="composer" onSubmit={event => { event.preventDefault(); send(); }}><label className="sr-only" htmlFor="travelmate-question">Ask TravelMate a question</label><input id="travelmate-question" value={value} onChange={event => setValue(event.target.value)} placeholder="Ask about your next Malaysian adventure..." maxLength={2000} /><button type="submit" disabled={!value.trim() || busy} aria-label="Send message"><Send size={18} /></button></form>
             <div className="chatfoot">TravelMate provides general information, not live bookings, prices or emergency services.</div>
           </div>
         </div>
