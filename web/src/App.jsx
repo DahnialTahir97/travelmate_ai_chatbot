@@ -84,6 +84,7 @@ export default function App() {
   const [health, setHealth] = useState(false);
   const [rating, setRating] = useState(0);
   const [comment, setComment] = useState('');
+  const [feedbackStatus, setFeedbackStatus] = useState('');
   const [menu, setMenu] = useState(false);
   const end = useRef(null);
 
@@ -199,17 +200,34 @@ export default function App() {
   }
 
   async function submitFeedback() {
-    if (!rating || !activeConversation) return;
+    if (!rating || !activeConversation) {
+      setFeedbackStatus('Please select a star rating before sending.');
+      return;
+    }
+
+    setFeedbackStatus('Sending feedback…');
     try {
-      await fetch(API + '/api/feedback', {
+      const response = await fetch(API + '/api/feedback', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ session_id: activeConversation.id, rating, comment })
       });
+      if (!response.ok) {
+        throw new Error(`Feedback request failed (HTTP ${response.status}).`);
+      }
+
+      const data = await response.json();
+      if (!data.accepted) {
+        setFeedbackStatus(data.message || 'Feedback could not be saved. Please try again later.');
+        return;
+      }
+
       setComment('');
       setRating(0);
+      setFeedbackStatus('Thank you — your feedback was submitted.');
     } catch (error) {
       console.warn('TravelMate feedback could not be submitted.', error);
+      setFeedbackStatus('Could not submit feedback. Please try again later.');
     }
   }
 
@@ -264,7 +282,7 @@ export default function App() {
         </div>
       </section>
 
-      <section className="feedback"><div><div className="eyebrow">HELP US IMPROVE</div><h3>How was your experience?</h3><p>Your feedback helps us improve TravelMate.</p></div><div className="rating">{[1, 2, 3, 4, 5].map(number => <button className={rating >= number ? 'selected' : ''} onClick={() => setRating(number)} key={number} aria-label={`Rate ${number} out of 5`}><Star fill="currentColor" /></button>)}<input value={comment} onChange={event => setComment(event.target.value)} placeholder="Optional comment" /><button className="sendfeedback" onClick={submitFeedback}>Send</button></div></section>
+      <section className="feedback"><div><div className="eyebrow">HELP US IMPROVE</div><h3>How was your experience?</h3><p>Your feedback helps us improve TravelMate.</p></div><div className="rating">{[1, 2, 3, 4, 5].map(number => <button type="button" className={rating >= number ? 'selected' : ''} onClick={() => { setRating(number); setFeedbackStatus(''); }} key={number} aria-label={`Rate ${number} out of 5`}><Star fill="currentColor" /></button>)}<input value={comment} onChange={event => setComment(event.target.value)} placeholder="Optional comment" aria-label="Optional feedback comment" /><button type="button" className="sendfeedback" onClick={submitFeedback}>Send</button><small className="feedback-status" role="status" aria-live="polite">{feedbackStatus}</small></div></section>
       <section id="about" className="disclaimer"><ShieldCheck /><div><b>Travel responsibly</b><p>Information may change. Always verify schedules, opening hours, entry requirements and prices through official providers before travelling.</p></div></section>
     </main>
     <footer><a className="brand" href="#"><span className="brandmark"><Compass /></span><span>TravelMate<span className="ai"> AI</span><small>EXPLORE MALAYSIA</small></span></a><span>Built for CSC649 · Malaysia Travel & Tourism</span><span>© 2026 TravelMate</span></footer>
