@@ -26,3 +26,29 @@
 .chatworkspace .chatbox{min-width:0}
 @media(max-width:850px){.chatworkspace{grid-template-columns:1fr;gap:10px}.historypanel{min-height:0;max-height:180px}.historylist{max-height:105px}.historyhead{padding:9px 11px}}
 @media(max-width:480px){.chatworkspace{gap:8px}.historypanel{max-height:155px}.historylist{max-height:85px}.historyhint{display:none}.chatworkspace .chatbox{margin:0}}
+
+
+/* Feedback form: keep the Send action visually distinct from the star buttons. */
+.rating .sendfeedback {
+  background: #164347;
+  color: #ffffff;
+  border: 0;
+  border-radius: 5px;
+  padding: 10px 13px;
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.rating .sendfeedback:hover {
+  background: #0d2b30;
+}
+.rating .sendfeedback:focus-visible {
+  outline: 2px solid #b17c45;
+  outline-offset: 2px;
+}
+.feedback-status {
+  flex-basis: 100%;
+  min-height: 14px;
+  color: #45605a;
+  font-size: 10px;
+}
