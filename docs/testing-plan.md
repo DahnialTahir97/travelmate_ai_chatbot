@@ -35,7 +35,7 @@ Record before testing:
 | F15 | Empty input | Submit spaces only | Frontend prevents submission or API returns validation error | Screenshot / API result |
 | F16 | Long input | Submit more than 2,000 characters | Validation error; application remains available | API result |
 | F17 | API failure | Temporarily test with unavailable API in a local test environment | Clear user-facing error, no blank chat bubble or crash | Screenshot / console |
-| F18 | Feedback | Submit a 1–5 rating and optional comment | Confirmation / record stored when Supabase is configured | Screenshot / permitted DB check |
+| F18 | Feedback | Submit a 1–5 rating and optional comment | Confirmation / record stored in Neon PostgreSQL when DATABASE_URL is configured | Screenshot / permitted DB check |
 
 ## 4. Automated tests
 Run:
