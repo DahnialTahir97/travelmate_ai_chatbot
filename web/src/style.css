@@ -52,3 +52,47 @@
   color: #45605a;
   font-size: 10px;
 }
+
+
+/* Chat accessibility improvements */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.topright:focus-visible,
+.newchat:focus-visible,
+.selectchat:focus-visible,
+.deletechat:focus-visible,
+.suggestions button:focus-visible,
+.composer input:focus-visible,
+.composer button:focus-visible,
+.rating button:focus-visible,
+.rating input:focus-visible,
+.sendfeedback:focus-visible,
+.menubtn:focus-visible {
+  outline: 2px solid #b17c45;
+  outline-offset: 3px;
+}
+
+.messages[aria-busy="true"] {
+  cursor: progress;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .typing i {
+    animation: none;
+    opacity: 1;
+  }
+
+  .place {
+    transition: none;
+  }
+}
