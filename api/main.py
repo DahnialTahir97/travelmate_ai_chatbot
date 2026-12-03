@@ -31,7 +31,7 @@ def supabase_insert(table: str, payload: dict):
         return False
     data = json.dumps(payload).encode()
     req = urllib.request.Request(f"{url}/rest/v1/{table}", data=data, method="POST",
-        headers={"apikey": key, "Authorization": f"Bearer {key}", "Content-Type":"application/json", "Prefer":"return=minimal"})
+        headers={"apikey": key, "Content-Type":"application/json", "Prefer":"return=minimal"})
     try:
         with urllib.request.urlopen(req, timeout=5) as response:
             return response.status in (200, 201, 204)
