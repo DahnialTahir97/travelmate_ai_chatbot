@@ -50,3 +50,25 @@ Do not mark a scenario as passed until `pytest` or the corresponding manual test
 ## Important interpretation
 
 A test that verifies the application does not crash is not proof that the answer is accurate or relevant. Retrieval quality, emotional appropriateness, multi-turn context and scalability require separate evaluation. Never report performance metrics or pass rates without measured results.
+
+
+## Neon database persistence tests
+
+Run the database helper tests with the full suite:
+
+```bash
+pytest -q
+```
+
+The dedicated tests in `tests/test_database.py` use a mocked `psycopg` connection. They cover:
+
+- A missing `DATABASE_URL` without attempting a connection.
+- A successful database health check using `SELECT 1`.
+- A failed connection being reported as unavailable.
+- The values passed to the parameterised chat-log insert.
+- The values passed to the parameterised feedback insert.
+- Chat-log and feedback insert failures returning `False` without crashing the API.
+
+These are isolated unit tests; they do not connect to Neon or prove that the deployed database is reachable. Keep the separate live verification steps in `docs/deployment.md`: check the Render `/health` response, submit a real chat message, submit feedback, and confirm both rows in Neon.
+
+Do not put a real database URL, password or API key in test fixtures. Use fake connection values and mocked connections only.
