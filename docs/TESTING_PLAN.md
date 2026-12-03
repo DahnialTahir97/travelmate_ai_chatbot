@@ -72,3 +72,17 @@ The dedicated tests in `tests/test_database.py` use a mocked `psycopg` connectio
 These are isolated unit tests; they do not connect to Neon or prove that the deployed database is reachable. Keep the separate live verification steps in `docs/deployment.md`: check the Render `/health` response, submit a real chat message, submit feedback, and confirm both rows in Neon.
 
 Do not put a real database URL, password or API key in test fixtures. Use fake connection values and mocked connections only.
+
+
+## Chat interface accessibility checks
+
+Use the keyboard and, where available, a screen reader to verify the React chat interface:
+
+1. Tab to the chat input and confirm it is announced as "Ask TravelMate a question".
+2. Use Tab and Shift+Tab through the New Chat, conversation, delete, suggestion and Send controls; confirm the current control has a visible focus outline.
+3. Submit a chat question and confirm new user and assistant messages are exposed in the labelled conversation log.
+4. While a response is being generated, confirm the message log exposes its busy state and the "TravelMate is thinking" status.
+5. Check the API connection indicator is announced when its state changes.
+6. Enable the operating system's reduced-motion preference and confirm the typing indicator does not pulse.
+
+Record manual accessibility observations separately from automated test results. These checks do not replace testing with a full screen-reader/browser combination.
