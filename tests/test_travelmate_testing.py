@@ -1,8 +1,4 @@
-"""Regression tests for TravelMate retrieval and API edge cases.
-
-These tests verify safe handling and current behaviour. They do not claim that
-misspellings, slang, emotional intent, or multi-turn context are fully understood.
-"""
+"""Regression tests for TravelMate retrieval and API edge cases."""
 from fastapi.testclient import TestClient
 
 from api.main import app, retriever
@@ -13,6 +9,7 @@ client = TestClient(app)
 
 def test_known_destination_question_returns_grounded_dataset_answer(monkeypatch):
     monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    monkeypatch.setattr("api.main.insert_chat_log", lambda payload: True)
     response = client.post(
         "/api/chat",
         json={"message": "What activities are popular in Langkawi?"},
@@ -22,6 +19,7 @@ def test_known_destination_question_returns_grounded_dataset_answer(monkeypatch)
     assert payload["answer"]
     assert payload["mode"] == "dataset"
     assert payload["sources"]
+    assert payload["database_saved"] is True
     assert "Langkawi" in payload["answer"] or "beaches" in payload["answer"]
 
 
@@ -50,6 +48,7 @@ def test_invalid_feedback_rating_is_rejected():
 
 def test_session_id_is_reused_across_requests(monkeypatch):
     monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    monkeypatch.setattr("api.main.insert_chat_log", lambda payload: True)
     session_id = "travelmate-multiturn-test"
     first = client.post(
         "/api/chat",
@@ -70,7 +69,7 @@ def test_session_id_is_reused_across_requests(monkeypatch):
     assert second.status_code == 200
     assert first.json()["session_id"] == session_id
     assert second.json()["session_id"] == session_id
-    # This checks session continuity only; it does not prove history-aware answers.
+    # Session continuity is checked; history-aware generation remains a known limitation.
 
 
 def test_unusual_language_inputs_do_not_crash_retrieval():
@@ -102,9 +101,11 @@ def test_blank_retrieval_query_returns_no_matches():
     assert retriever.search("   ") == []
 
 
-def test_health_endpoint_reports_dataset_status():
+def test_health_endpoint_reports_dataset_status(monkeypatch):
+    monkeypatch.setattr("api.main.check_database", lambda: False)
     response = client.get("/health")
     assert response.status_code == 200
     payload = response.json()
     assert payload["status"] == "ok"
     assert payload["dataset_pairs"] >= 30
+    assert payload["database"] == "unavailable"
