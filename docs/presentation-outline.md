@@ -10,7 +10,7 @@ The current user-provided requirements request 16–25 slides. The uploaded CSC6
 | 4 | Custom dataset overview | CSV file, 49 Q&A pairs, Question/Answer schema, destination coverage |
 | 5 | Dataset examples | Actual examples from the CSV, including questions and concise answers |
 | 6 | Dataset preprocessing | pandas loading, required columns, TF-IDF n-grams, English stop words, cosine similarity, top-k=3 |
-| 7 | Chatbot architecture | Dataset, retrieval, Gemini API, FastAPI, UI and optional Supabase logging |
+| 7 | Chatbot architecture | Dataset, retrieval, Gemini API, FastAPI, UI and Neon PostgreSQL chat and feedback logging |
 | 8 | Model and API details | Gemini API, default model gemini-2.5-flash, selection rationale, prompt context, retrieval settings and SDK defaults |
 | 9 | System flow diagram | User query → API → TF-IDF → retrieved Q&A → Gemini/fallback → UI |
 | 10 | User interface design | Actual deployed frontend screenshots; landing page, destination cards, chat and feedback |
