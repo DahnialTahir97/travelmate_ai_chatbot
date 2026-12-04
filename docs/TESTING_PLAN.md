@@ -1,6 +1,6 @@
 # TravelMate AI — Testing Plan
 
-This document records the test scenarios required for the CSC649 TravelMate AI project. Run the automated regression tests with:
+This document records the test scenarios required for the CSC649 TravelMate AI project. The latest recorded CI results and outstanding manual evidence are in [Issue #21 test, UX and demo evidence](issue-21-evidence.md). Run the automated regression tests locally with:
 
 ```bash
 pip install -r requirements.txt
@@ -39,14 +39,21 @@ The test suite in `tests/test_travelmate_testing.py` checks:
 
 Do not mark a scenario as passed until `pytest` or the corresponding manual test has actually been run and its output recorded. Record date, environment, input, expected result, actual result, status and notes.
 
-| Test group | Status |
-|---|---|
-| Automated regression suite | Pending execution in target environment |
-| Manual language and emotional-tone review | Pending |
-| Multi-turn context behaviour | Known limitation; implementation required |
-| Mobile / peer review | Pending |
-| Load and performance testing | Pending |
+| Test group | Recorded result | Interpretation |
+|---|---|---|
+| Automated Python regression suite | **Passed: 33 tests** in GitHub Actions on 4 December 2026; 1 deprecation warning; 1.95 seconds test runtime. | CI regression result. It is not a production response-time measurement. |
+| Sample retrieval evaluation | **Passed: 8/8 cases (100%)** in GitHub Actions. | Lightweight keyword-overlap retrieval smoke test only; not a generated-answer accuracy benchmark. |
+| Frontend production build | **Passed** with Vite 6.4.6; build step 1.56 seconds; npm audit reported 0 vulnerabilities. | Confirms the Vite production build completed on the CI runner, not a full browser/device UX test. |
+| Manual keyboard accessibility | **Partial pass**: Tab navigation and Enter activation for chat and feedback controls were confirmed on the PR #29 preview. | Screen reader, Shift+Tab, reduced motion and mobile accessibility remain unverified; see docs/accessibility-test-results.md. |
+| Language and emotional-tone quality | **Partial**: automated tests confirm unusual language inputs do not crash retrieval. | Human answer relevance, Malay quality and emotional appropriateness still require review. |
+| Multi-turn context | **Known limitation**. Session-ID reuse is tested, but prior history is not used to ground the next answer. | Do not report context-aware follow-up as passed. |
+| Live API latency / reliability | **Not measured in the cited CI run**. | Collect timings from the deployed API separately; test-suite duration is not API latency. |
+| Neon live persistence | **Not demonstrated by the cited CI run**. Database unit tests use mocked Psycopg connections. | Complete the live health, chat, feedback and Neon-row verification in docs/deployment.md and record results. |
+| Desktop/mobile UX and peer review | **Pending**. | Capture real screenshots and genuine peer ratings; do not infer results from build success. |
+| Load / concurrent-request testing | **Pending**. | Use a controlled test environment and record concurrency, latency and errors. |
+| 2–4 minute demo recording | **Pending**. | Add the final recording link after it has actually been recorded. |
 
+The evidence record, exact GitHub Actions run link, environment and remaining manual evidence checklist are maintained in [Issue #21 test, UX and demo evidence](issue-21-evidence.md).
 ## Important interpretation
 
 A test that verifies the application does not crash is not proof that the answer is accurate or relevant. Retrieval quality, emotional appropriateness, multi-turn context and scalability require separate evaluation. Never report performance metrics or pass rates without measured results.
