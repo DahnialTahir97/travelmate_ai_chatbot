@@ -3,7 +3,7 @@
 ## Dataset provenance
 The 49 question-and-answer pairs in `travel_dataset.csv` were prepared as an original educational prototype corpus. The CSV itself does not contain personal data.
 
-**Overall verification status:** only the subset listed below has been checked against the cited pages. The presence of a URL in this file does not mean every dataset row has been independently verified. Do not describe all 49 Q&A pairs as verified until every row has a supporting source and review record.
+**Overall verification status (checked 4 December 2026):** all 49 Q&A topics have been reviewed and mapped to the destination and general-guidance sections below. Source strength varies by topic: destination facts and legal or operational guidance have claim-level sources where available; practical consumer advice is explicitly labelled where no single nationwide official rule was found; TravelMate capability claims are checked against the repository implementation. This is a dated content audit, not continuous validation of live prices, schedules, visa rules, weather, transport or venue access.
 
 ## Starting points for source checking
 Use the exact page that supports the claim, not only a website homepage:
