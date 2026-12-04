@@ -23,6 +23,8 @@ jobs:
           pip install -r requirements.txt
       - name: Run automated tests
         run: python -m pytest -q
+      - name: Run sample retrieval evaluation
+        run: python tests/run_sample_evaluation.py
   frontend-build:
     runs-on: ubuntu-latest
     defaults:
