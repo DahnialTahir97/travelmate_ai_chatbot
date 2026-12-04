@@ -19,7 +19,6 @@
 | 2 | MOHAMAD SYAKIR BIN NOR AZMI | [@syakirazmi](https://github.com/syakirazmi) | Frontend Developer |
 | 3 | WAN ABDUL HAKIM BIN WAN MAHYUDDIN | [@wan-hakim](https://github.com/wan-hakim) | Backend Developer / Model Integrator |
 
-**Team roster note:** The previous table repeated Dahnial under two roles. The current repository records identify three distinct GitHub accounts. The presentation outline requests four verified team members; confirm the fourth member's full name, GitHub username and role with the team before adding another row.
 
 ## 2. Domain and dataset
 
