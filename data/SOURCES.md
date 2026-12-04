@@ -54,7 +54,7 @@ The following records were checked against UNESCO, the official Tourism Melaka p
 | 13 | Getting around Penang without a car | https://mypenang.gov.my/uploads/downloads/Penang-Tourist-Map-EN_V01.pdf ; https://jp-web.myrapid.com.my/ | The official Penang tourist map gives Rapid Penang route examples to George Town heritage attractions, including Clan Jetties and Fort Cornwallis. MyRapid provides a Rapid Penang journey-planner option. | Dataset answer revised to focus on Rapid Penang buses and walking in the compact heritage area. The tourist-map bus table is Version V01Jan21 and says it is correct at time of printing; use the current journey planner for routes and service updates. No current bus frequency or fare is asserted. |
 | 14 | Penang Hill and its funicular | https://penanghill.gov.my/index.php/en/tickets ; https://penanghill.gov.my/index.php/en/faq ; https://mypenang.gov.my/view_itenary.php?id=THVMRHBRb2V2ODlQc3hRTEkvalB4QT09 | Penang Hill Corporation describes the funicular, ticketing and operating information. Its FAQ states that funicular tickets do not include admission to privately managed attractions. MyPenang lists Penang Hill as part of its visitor itinerary / destination information. | Dataset answer revised to avoid asserting live service status or fixed prices. Check current operation, ticketing and attraction admission before travelling. |
 | 15 | George Town street art | https://mypenang.gov.my/view_itenary.php?id=THVMRHBRb2V2ODlQc3hRTEkvalB4QT09 ; https://pegis.penang.gov.my/StoryMap/PenangStreetArt2/ | MyPenang's heritage trail describes murals and iron-rod caricature sculptures around Armenian Street. Penang's PeGIS StoryMap is specifically titled “Penang Street Art”. | Supported as a description of the street-art experience. Individual artworks can fade, move or change; the answer does not promise that every work remains at the same location. |
-| 36 | Melaka local food | https://www.visitmelaka.com.my/index.php/lifestyles/food ; https://www.visitmelaka.com.my/index.php/lifestyles/food/106-chicken-rice-ball | Tourism Melaka describes Baba Nyonya cuisine and identifies chicken rice balls and cendol among local food offerings. | Supported as examples, not an exhaustive list. Food ingredients vary by vendor; retain the allergy / dietary caution. |
+| 35 | Melaka local food | https://www.visitmelaka.com.my/index.php/lifestyles/food ; https://www.visitmelaka.com.my/index.php/lifestyles/food/106-chicken-rice-ball | Tourism Melaka describes Baba Nyonya cuisine and identifies chicken rice balls and cendol among local food offerings. | Supported as examples, not an exhaustive list. Food ingredients vary by vendor; retain the allergy / dietary caution. |
 
 ### Melaka and Penang source-checking notes
 - UNESCO's World Heritage Centre describes Melaka and George Town as a jointly inscribed historic property whose value relates to trade, multicultural exchange, architecture and living heritage. It does not certify individual businesses, opening hours or current visitor services.
@@ -88,7 +88,7 @@ The following records were checked against Tourism Malaysia, the Langkawi cable-
 - Cameron Highlands District Council has a notice stating that the Gunung Jasar–Kampung Sungai Ubi hiking route is fully closed after landslide and serious erosion. This is a route-specific closure; check the Council and Pahang Forestry notices rather than assuming every listed recreation trail is open or closed.
 - Cameron Highlands District Council identifies recreation sites and describes Sungai Palas Tea Estate visitor facilities. Use the individual operator's current visitor information for opening times and access.
 - Pahang Forestry's Cameron Highlands notice (2023) describes forest-entry permit requirements for permanent forest reserves. Because permit and trail status can change, travellers should obtain current instructions from the District Forestry Office.
-- No claim is made here that all 49 dataset Q&A pairs have passed source verification. The remaining general travel, visa, emergency, weather, safety and consumer-advice topics still need claim-level source checks.
+- The general Malaysia travel guidance section below records the remaining Q&A topics. It distinguishes current official requirements from general advice and from features that TravelMate does not implement.
 
 ## General Malaysia travel guidance verification — checked 4 December 2026
 
@@ -128,15 +128,15 @@ This section checks the remaining general-travel entries against Malaysian gover
 - Rows 37, 45, 47 and 49 contain general consumer or trip-planning advice. No single official national rule/checklist was found for every situation; the wording is intentionally cautious and directs users to the relevant operator or authority.
 - This general-guidance review, combined with the destination sections above, records source checks across all 49 dataset topics. Some advice rows are explicitly classified as practical guidance or product-scope statements rather than externally regulated factual claims.
 
-## Existing verification log — other topics
+## Remaining source-check limitations
 
-| Dataset topic / question | Source URL recorded | Recorded access date | Note / follow-up |
-|---|---|---|---|
-| Melaka, Penang, Langkawi and Cameron Highlands destination facts | Not yet fully recorded | — | Verify each answer against the relevant local authority, destination operator or official tourism page. |
-| Visa / entry requirements | https://www.imi.gov.my/ | — | Record the exact nationality-specific or general immigration page and date checked. |
-| Weather and severe-weather guidance | https://www.met.gov.my/ | — | Verify general safety statements against current official advisories and keep forecast information out of static dataset claims. |
-| Emergency number | https://www.malaysia.gov.my/ | — | Record the exact official emergency guidance page. |
-| Other general travel, consumer and safety guidance | Not yet fully recorded | — | Add claim-level supporting URLs and access dates before marking these rows verified. |
+| Topic | Audit outcome | Remaining caution |
+|---|---|---|
+| Destination facts (Q&A 1–25, 32–35) | Claim-level sources are recorded in the destination sections above. | Recheck time-sensitive operating details with the attraction/operator before use. |
+| Entry, emergency, currency, weather and safety guidance (Q&A 26–31, 43–44, 48–49) | Relevant government or official sources are recorded in the general-guidance section above. | Immigration rules, weather warnings, flood status and emergency instructions can change; this static dataset is not a real-time feed. |
+| Consumer guidance (Q&A 37–39, 45–47) | Official examples are cited where available; items without a universal nationwide rule are labelled as practical advice. | Verify the exact contract, payment, food and visitor policies with the specific business or venue. |
+| TravelMate capability limits (Q&A 40–42) | Checked against the current API, architecture and README documentation. | Re-audit these entries if booking, ticketing, weather or live venue-status features are added. |
+
 
 ## Verification log template for remaining records
 
