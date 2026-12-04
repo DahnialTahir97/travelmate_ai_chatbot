@@ -95,10 +95,10 @@ Then run `npm run dev`.
 
 | Service | URL |
 |---|---|
-| Website | https://travelmate-ai-mdsb4.vercel.app/ |
-| Backend API | https://travelmate-api-nwen.onrender.com |
-| Health check | https://travelmate-api-nwen.onrender.com/health |
-| API docs | https://travelmate-api-nwen.onrender.com/docs |
+| Website | https://travelmate-ai-mocha.vercel.app/ |
+| Backend API | https://travelmate-ai-chatbot-819q.onrender.com |
+| Health check | https://travelmate-ai-chatbot-819q.onrender.com/health |
+| API docs | https://travelmate-ai-chatbot-819q.onrender.com/docs |
 
 ## 7. Testing
 
